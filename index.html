@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rabbit Grocery</title>
+    <style>
+      :root {
+        --bg: #f5f4f1;
+        --card: rgba(255, 255, 255, 0.95);
+        --muted: #6b7280;
+        --text: #0f172a;
+        --line: #dbe3ff;
+        --soft-line: #e5e7eb;
+        --primary: #4f46e5;
+        --primary-soft: #eef2ff;
+        --success-bg: rgba(16, 185, 129, 0.12);
+        --success-line: #bbf7d0;
+        --danger: #ef4444;
+        --shadow: 0 24px 80px -32px rgba(79, 70, 229, 0.45);
+        --card-shadow: 0 20px 60px -24px rgba(79, 70, 229, 0.35);
+        --radius-xl: 34px;
+        --radius-lg: 28px;
+        --radius-md: 24px;
+        --radius-sm: 18px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: 0;
+      }
+
+      .app {
+        min-height: 100vh;
+      }
+
+      .container {
+        width: min(1280px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 16px 0 32px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        pointer-events: none;
+      }
+
+      .hero::before {
+        width: 120px;
+        height: 120px;
+        background: #e0e7ff;
+        right: -24px;
+        top: -24px;
+        filter: blur(18px);
+      }
+
+      .hero::after {
+        width: 80px;
+        height: 80px;
+        background: rgba(129, 140, 248, 0.35);
+        right: 72px;
+        bottom: -10px;
+        filter: blur(12px);
+      }
+
+      .hero-inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand-mark {
+        width: 82px;
+        height: 82px;
+        border-radius: 28px;
+        background: var(--primary);
+        color: white;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 16px 40px -18px rgba(79, 70, 229, 0.65);
+        flex: 0 0 auto;
+      }
+
+      .brand-mark svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(96px, 1fr));
+        gap: 12px;
+        width: min(100%, 420px);
+      }
+
+      .stat-card {
+        background: var(--bg);
+        border-radius: 24px;
+        padding: 14px 12px;
+        text-align: center;
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: 1.8rem;
+        line-height: 1;
+        color: var(--primary);
+      }
+
+      .stat-card span {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: white;
+        color: #334155;
+        border: 1px solid var(--soft-line);
+        transition: 0.2s ease;
+      }
+
+      .tab-btn.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 16px 36px -20px rgba(79, 70, 229, 0.7);
+      }
+
+      .tab-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .content-grid {
+        display: grid;
+        gap: 20px;
+        margin-top: 20px;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--card-shadow);
+        padding: 18px;
+      }
+
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .card-title-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .icon-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 18px;
+        background: var(--primary);
+        color: white;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        box-shadow: 0 16px 36px -20px rgba(79, 70, 229, 0.7);
+      }
+
+      .icon-badge svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .card h2,
+      .card h3,
+      .card h4,
+      .card p {
+        margin: 0;
+      }
+
+      .card h2 {
+        font-size: 1.2rem;
+      }
+
+      .card .subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .item-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid var(--line);
+        background: #f8f8f6;
+        border-radius: var(--radius-md);
+        padding: 14px;
+      }
+
+      .item-row.bought {
+        background: var(--success-bg);
+        border-color: var(--success-line);
+      }
+
+      .ghost-btn,
+      .icon-btn,
+      .primary-btn,
+      .soft-btn {
+        border-radius: 16px;
+        transition: 0.2s ease;
+      }
+
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        color: #64748b;
+        flex: 0 0 auto;
+      }
+
+      .icon-btn:hover {
+        background: white;
+      }
+
+      .toggle-btn {
+        background: transparent;
+        color: var(--primary);
+        flex: 0 0 auto;
+        padding: 0;
+      }
+
+      .toggle-btn svg {
+        width: 26px;
+        height: 26px;
+        display: block;
+      }
+
+      .item-body {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .item-name {
+        font-weight: 600;
+      }
+
+      .item-name.strike {
+        text-decoration: line-through;
+        color: #64748b;
+      }
+
+      .item-meta {
+        margin-top: 4px;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      .status-pill {
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        flex: 0 0 auto;
+      }
+
+      .status-pill.need {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      .status-pill.bought {
+        background: #dcfce7;
+        color: #15803d;
+      }
+
+      .empty {
+        border: 1px dashed #c7d2fe;
+        background: #f8f8f6;
+        border-radius: var(--radius-md);
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      .form-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .input,
+      .select,
+      .search-input {
+        width: 100%;
+        border: 1px solid var(--soft-line);
+        background: #f8f8f6;
+        border-radius: 18px;
+        padding: 14px 16px;
+        outline: none;
+        color: var(--text);
+      }
+
+      .search-wrap {
+        position: relative;
+        width: min(100%, 300px);
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        color: #94a3b8;
+      }
+
+      .search-input {
+        border-radius: 999px;
+        padding-left: 38px;
+        padding-top: 11px;
+        padding-bottom: 11px;
+      }
+
+      .input:focus,
+      .select:focus,
+      .search-input:focus {
+        border-color: #a5b4fc;
+      }
+
+      .primary-btn,
+      .soft-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 16px;
+        font-weight: 600;
+      }
+
+      .primary-btn {
+        background: var(--primary);
+        color: white;
+      }
+
+      .primary-btn:hover,
+      .soft-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .soft-btn {
+        background: white;
+        color: var(--primary);
+      }
+
+      .side-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .catalog-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .category-card {
+        border: 1px solid var(--line);
+        background: #f8f8f6;
+        border-radius: var(--radius-md);
+        padding: 16px;
+      }
+
+      .category-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .count-badge {
+        background: white;
+        color: var(--muted);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.78rem;
+      }
+
+      .mini-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .mini-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: white;
+        border-radius: 18px;
+        padding: 10px 12px;
+      }
+
+      .mini-item span {
+        font-size: 0.92rem;
+        color: #334155;
+      }
+
+      .plus-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: white;
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+      }
+
+      .plus-btn svg,
+      .mini-icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 1100px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner,
+        .content-grid {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .stats {
+          width: 100%;
+        }
+
+        .search-wrap {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(100% - 20px, 1280px);
+          padding-top: 10px;
+        }
+
+        .hero {
+          padding: 16px;
+          border-radius: 28px;
+        }
+
+        .brand-mark {
+          width: 70px;
+          height: 70px;
+          border-radius: 24px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 8px;
+        }
+
+        .stat-card {
+          padding: 12px 8px;
+          border-radius: 18px;
+        }
+
+        .stat-card strong {
+          font-size: 1.4rem;
+        }
+
+        .stat-card span {
+          font-size: 0.72rem;
+        }
+
+        .card {
+          padding: 14px;
+          border-radius: 24px;
+        }
+
+        .card-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .item-row,
+        .mini-item {
+          padding: 12px;
+        }
+
+        .item-row {
+          align-items: flex-start;
+          flex-wrap: wrap;
+        }
+
+        .status-pill {
+          order: 4;
+        }
+
+        .icon-btn {
+          order: 5;
+          margin-left: auto;
+        }
+
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="container">
+        <header class="hero">
+          <div class="hero-inner">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.5 7.2C6.9 4.8 7.4 2.9 8.7 2c1.8.7 3 2.6 3 5.2"/>
+                <path d="M16.5 7.2c.6-2.4.1-4.3-1.2-5.2-1.8.7-3 2.6-3 5.2"/>
+                <path d="M5.2 14.7c0 3.8 3.1 6.3 6.8 6.3s6.8-2.5 6.8-6.3c0-3.6-2.7-6.2-6.8-6.2s-6.8 2.6-6.8 6.2Z"/>
+                <path d="M9.4 14.5h.01"/>
+                <path d="M14.6 14.5h.01"/>
+                <path d="M10.2 17.2c1 .7 2.6.7 3.6 0"/>
+              </svg>
+            </div>
+            <div class="stats" id="stats"></div>
+          </div>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab-btn active" data-tab-btn="cart">
+            <span>🛒</span>
+            <span>Корзина</span>
+          </button>
+          <button class="tab-btn" data-tab-btn="catalog">
+            <span>📦</span>
+            <span>Категории</span>
+          </button>
+          <button class="tab-btn" data-tab-btn="fridge">
+            <span>🧊</span>
+            <span>Холодильник</span>
+          </button>
+        </nav>
+
+        <main>
+          <section class="tab-panel" data-tab="cart">
+            <div class="content-grid">
+              <article class="card">
+                <div class="card-header">
+                  <div class="card-title-wrap">
+                    <div class="icon-badge">🛒</div>
+                    <div>
+                      <h2>Корзина покупок</h2>
+                      <p class="subtitle">Добавляйте товары, отмечайте, что нужно купить и что уже куплено</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack" id="cart-list"></div>
+              </article>
+
+              <div class="side-stack">
+                <article class="card">
+                  <div class="card-header">
+                    <div class="card-title-wrap">
+                      <div class="icon-badge">＋</div>
+                      <div>
+                        <h2>Быстрое добавление</h2>
+                        <p class="subtitle">Создайте новый товар и сразу отправьте его в корзину</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <input class="input" id="new-product-name" placeholder="Например, Авокадо" />
+                    <select class="select" id="new-product-category"></select>
+                    <button class="primary-btn" id="add-product-btn">Добавить товар</button>
+                  </div>
+                </article>
+
+                <article class="card">
+                  <div class="card-header">
+                    <div class="card-title-wrap">
+                      <div class="icon-badge">＋</div>
+                      <div>
+                        <h2>Новая категория</h2>
+                        <p class="subtitle">Сначала создайте категорию, потом можно добавлять в нее товары</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-grid">
+                    <input class="input" id="new-category-name" placeholder="Например, Сладости" />
+                    <button class="primary-btn" id="add-category-btn">Создать категорию</button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-panel hidden" data-tab="catalog">
+            <article class="card">
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  <div class="icon-badge">📦</div>
+                  <div>
+                    <h2>Продукты по категориям</h2>
+                    <p class="subtitle">Добавляйте позиции в корзину одним нажатием</p>
+                  </div>
+                </div>
+                <div class="search-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                  </svg>
+                  <input class="search-input" id="search-input" placeholder="Поиск продукта" />
+                </div>
+              </div>
+              <div class="catalog-grid" id="catalog-grid"></div>
+            </article>
+          </section>
+
+          <section class="tab-panel hidden" data-tab="fridge">
+            <div class="content-grid">
+              <article class="card">
+                <div class="card-header">
+                  <div class="card-title-wrap">
+                    <div class="icon-badge">🧊</div>
+                    <div>
+                      <h2>Холодильник</h2>
+                      <p class="subtitle">Что уже есть дома</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack" id="fridge-list"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-header">
+                  <div class="card-title-wrap">
+                    <div class="icon-badge">＋</div>
+                    <div>
+                      <h2>Добавить в холодильник</h2>
+                      <p class="subtitle">Например: яйца, масло, сыр</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <input class="input" id="new-fridge-name" placeholder="Название продукта" />
+                  <input class="input" id="new-fridge-note" placeholder="Комментарий: 2 упаковки, осталось мало..." />
+                  <button class="primary-btn" id="add-fridge-btn">Сохранить</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      const DEFAULT_PRODUCTS = {
+        "Овощи и фрукты": ["Помидоры", "Огурцы", "Картофель", "Морковь", "Яблоки", "Бананы", "Лук", "Салат"],
+        "Молочные продукты": ["Молоко", "Сыр", "Йогурт", "Сметана", "Творог", "Масло"],
+        "Мясо и рыба": ["Курица", "Фарш", "Лосось", "Индейка", "Тунец"],
+        "Бакалея": ["Рис", "Гречка", "Макароны", "Хлеб", "Мука", "Сахар", "Соль"],
+        "Напитки": ["Вода", "Сок", "Чай", "Кофе"],
+        "Заморозка": ["Пельмени", "Ягоды", "Овощная смесь", "Мороженое"],
+      };
+
+      const DEFAULT_FRIDGE = [
+        { id: uid(), name: "Яйца", category: "Уже дома", note: "8 шт." },
+        { id: uid(), name: "Молоко", category: "Уже дома", note: "1 литр" },
+        { id: uid(), name: "Масло", category: "Уже дома", note: "Почти закончилось" },
+      ];
+
+      const STORAGE_KEYS = {
+        catalog: "rabbit-market-catalog-html",
+        cart: "rabbit-market-cart-html",
+        fridge: "rabbit-market-fridge-html",
+        tab: "rabbit-market-tab-html",
+      };
+
+      const state = {
+        catalog: loadStorage(STORAGE_KEYS.catalog, structuredClone(DEFAULT_PRODUCTS)),
+        cart: loadStorage(STORAGE_KEYS.cart, []),
+        fridge: loadStorage(STORAGE_KEYS.fridge, DEFAULT_FRIDGE),
+        tab: loadStorage(STORAGE_KEYS.tab, "cart"),
+        search: "",
+      };
+
+      const els = {
+        stats: document.getElementById("stats"),
+        cartList: document.getElementById("cart-list"),
+        fridgeList: document.getElementById("fridge-list"),
+        catalogGrid: document.getElementById("catalog-grid"),
+        tabButtons: document.querySelectorAll("[data-tab-btn]"),
+        tabPanels: document.querySelectorAll("[data-tab]"),
+        newProductName: document.getElementById("new-product-name"),
+        newProductCategory: document.getElementById("new-product-category"),
+        newCategoryName: document.getElementById("new-category-name"),
+        newFridgeName: document.getElementById("new-fridge-name"),
+        newFridgeNote: document.getElementById("new-fridge-note"),
+        addProductBtn: document.getElementById("add-product-btn"),
+        addCategoryBtn: document.getElementById("add-category-btn"),
+        addFridgeBtn: document.getElementById("add-fridge-btn"),
+        searchInput: document.getElementById("search-input"),
+      };
+
+      function uid() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return "id-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+      }
+
+      function loadStorage(key, fallback) {
+        try {
+          const value = localStorage.getItem(key);
+          return value ? JSON.parse(value) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function getCategories() {
+        return Object.keys(state.catalog);
+      }
+
+      function persistAll() {
+        saveStorage(STORAGE_KEYS.catalog, state.catalog);
+        saveStorage(STORAGE_KEYS.cart, state.cart);
+        saveStorage(STORAGE_KEYS.fridge, state.fridge);
+        saveStorage(STORAGE_KEYS.tab, state.tab);
+      }
+
+      function addProductToCart(name, category) {
+        const exists = state.cart.some((item) => item.name === name && item.category === category);
+        if (exists) return;
+
+        state.cart.unshift({
+          id: uid(),
+          name,
+          category,
+          status: "need",
+          addedAt: Date.now(),
+        });
+        persistAll();
+        renderAll();
+      }
+
+      function addNewCatalogProduct() {
+        const name = els.newProductName.value.trim();
+        const category = els.newProductCategory.value;
+        if (!name || !category) return;
+
+        const current = state.catalog[category] || [];
+        const exists = current.some((item) => item.toLowerCase() === name.toLowerCase());
+        if (!exists) {
+          state.catalog[category] = [...current, name].sort((a, b) => a.localeCompare(b, "ru"));
+        }
+
+        els.newProductName.value = "";
+        addProductToCart(name, category);
+      }
+
+      function addNewCategory() {
+        const name = els.newCategoryName.value.trim();
+        if (!name) return;
+
+        const exists = getCategories().some((category) => category.toLowerCase() === name.toLowerCase());
+        if (exists) {
+          els.newCategoryName.value = "";
+          return;
+        }
+
+        state.catalog[name] = [];
+        persistAll();
+        renderCategorySelect();
+        els.newProductCategory.value = name;
+        els.newCategoryName.value = "";
+        renderCatalog();
+      }
+
+      function toggleCartStatus(id) {
+        state.cart = state.cart.map((item) =>
+          item.id === id ? { ...item, status: item.status === "need" ? "bought" : "need" } : item
+        );
+        persistAll();
+        renderAll();
+      }
+
+      function removeCartItem(id) {
+        state.cart = state.cart.filter((item) => item.id !== id);
+        persistAll();
+        renderAll();
+      }
+
+      function addFridgeItem() {
+        const name = els.newFridgeName.value.trim();
+        const note = els.newFridgeNote.value.trim();
+        if (!name) return;
+
+        state.fridge.unshift({
+          id: uid(),
+          name,
+          category: "Уже дома",
+          note,
+        });
+
+        els.newFridgeName.value = "";
+        els.newFridgeNote.value = "";
+        persistAll();
+        renderAll();
+      }
+
+      function removeFridgeItem(id) {
+        state.fridge = state.fridge.filter((item) => item.id !== id);
+        persistAll();
+        renderAll();
+      }
+
+      function moveToCart(id) {
+        const item = state.fridge.find((entry) => entry.id === id);
+        if (!item) return;
+        addProductToCart(item.name, item.category || "Уже дома");
+      }
+
+      function setTab(tab) {
+        state.tab = tab;
+        saveStorage(STORAGE_KEYS.tab, state.tab);
+        renderTabs();
+      }
+
+      function renderStats() {
+        const pendingCount = state.cart.filter((item) => item.status === "need").length;
+        const boughtCount = state.cart.filter((item) => item.status === "bought").length;
+        const fridgeCount = state.fridge.length;
+
+        const stats = [
+          [pendingCount, "Нужно купить"],
+          [boughtCount, "Уже купили"],
+          [fridgeCount, "Есть дома"],
+        ];
+
+        els.stats.innerHTML = stats
+          .map(
+            ([value, label]) => `
+              <div class="stat-card">
+                <strong>${value}</strong>
+                <span>${label}</span>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderTabs() {
+        els.tabButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tabBtn === state.tab);
+        });
+
+        els.tabPanels.forEach((panel) => {
+          panel.classList.toggle("hidden", panel.dataset.tab !== state.tab);
+        });
+      }
+
+      function renderCategorySelect() {
+        const categories = getCategories();
+        els.newProductCategory.innerHTML = categories
+          .map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`)
+          .join("");
+      }
+
+      function renderCart() {
+        if (!state.cart.length) {
+          els.cartList.innerHTML = `<div class="empty">Корзина пока пустая. Добавьте товары из категорий.</div>`;
+          return;
+        }
+
+        els.cartList.innerHTML = state.cart
+          .map(
+            (item) => `
+              <div class="item-row ${item.status === "bought" ? "bought" : ""}">
+                <button class="toggle-btn" data-action="toggle-cart" data-id="${item.id}" aria-label="Изменить статус">
+                  ${item.status === "bought" ? checkedIcon() : circleIcon()}
+                </button>
+                <div class="item-body">
+                  <div class="item-name ${item.status === "bought" ? "strike" : ""}">${escapeHtml(item.name)}</div>
+                  <div class="item-meta">${escapeHtml(item.category)}</div>
+                </div>
+                <span class="status-pill ${item.status}">${item.status === "bought" ? "Купили" : "Нужно"}</span>
+                <button class="icon-btn" data-action="remove-cart" data-id="${item.id}" aria-label="Удалить">🗑️</button>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderFridge() {
+        if (!state.fridge.length) {
+          els.fridgeList.innerHTML = `<div class="empty">Пока ничего не добавлено в холодильник.</div>`;
+          return;
+        }
+
+        els.fridgeList.innerHTML = state.fridge
+          .map(
+            (item) => `
+              <div class="item-row">
+                <div class="icon-badge" style="width:44px;height:44px;border-radius:18px;background:white;color:var(--primary);box-shadow:none;">🧊</div>
+                <div class="item-body">
+                  <div class="item-name">${escapeHtml(item.name)}</div>
+                  ${item.note ? `<div class="item-meta">${escapeHtml(item.note)}</div>` : ""}
+                </div>
+                <button class="soft-btn" data-action="move-to-cart" data-id="${item.id}">В корзину</button>
+                <button class="icon-btn" data-action="remove-fridge" data-id="${item.id}" aria-label="Удалить">🗑️</button>
+              </div>
+            `
+          )
+          .join("");
+      }
+
+      function renderCatalog() {
+        const query = state.search.trim().toLowerCase();
+        const entries = Object.entries(state.catalog)
+          .map(([category, items]) => {
+            const filteredItems = query
+              ? items.filter((item) => item.toLowerCase().includes(query))
+              : items;
+            return [category, filteredItems];
+          })
+          .filter(([, items]) => items.length > 0);
+
+        els.catalogGrid.innerHTML = entries
+          .map(
+            ([category, items]) => `
+              <div class="category-card">
+                <div class="category-head">
+                  <h3>${escapeHtml(category)}</h3>
+                  <span class="count-badge">${items.length}</span>
+                </div>
+                <div class="mini-list">
+                  ${items
+                    .map(
+                      (item) => `
+                        <div class="mini-item">
+                          <span>${escapeHtml(item)}</span>
+                          <button class="plus-btn" data-action="add-from-catalog" data-category="${escapeHtml(category)}" data-name="${escapeHtml(item)}" aria-label="Добавить ${escapeHtml(item)}">
+                            ${plusIcon()}
+                          </button>
+                        </div>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+          )
+          .join("");
+
+        if (!entries.length) {
+          els.catalogGrid.innerHTML = `<div class="empty">По вашему запросу ничего не найдено.</div>`;
+        }
+      }
+
+      function renderAll() {
+        renderStats();
+        renderTabs();
+        renderCategorySelect();
+        renderCart();
+        renderFridge();
+        renderCatalog();
+      }
+
+      function checkedIcon() {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="m8.5 12.3 2.3 2.3 4.8-5.1"></path>
+          </svg>
+        `;
+      }
+
+      function circleIcon() {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+        `;
+      }
+
+      function plusIcon() {
+        return `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+        `;
+      }
+
+      els.tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => setTab(btn.dataset.tabBtn));
+      });
+
+      els.addProductBtn.addEventListener("click", addNewCatalogProduct);
+      els.addCategoryBtn.addEventListener("click", addNewCategory);
+      els.addFridgeBtn.addEventListener("click", addFridgeItem);
+
+      els.newProductName.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") addNewCatalogProduct();
+      });
+
+      els.newCategoryName.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") addNewCategory();
+      });
+
+      els.newFridgeNote.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") addFridgeItem();
+      });
+
+      els.searchInput.addEventListener("input", (event) => {
+        state.search = event.target.value;
+        renderCatalog();
+      });
+
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+
+        const action = button.dataset.action;
+        const id = button.dataset.id;
+
+        if (action === "toggle-cart") toggleCartStatus(id);
+        if (action === "remove-cart") removeCartItem(id);
+        if (action === "remove-fridge") removeFridgeItem(id);
+        if (action === "move-to-cart") moveToCart(id);
+        if (action === "add-from-catalog") addProductToCart(button.dataset.name, button.dataset.category);
+      });
+
+      renderAll();
+    </script>
+  </body>
+</html>
